@@ -1,0 +1,26 @@
+{
+  "name": "pbss-portals",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CSE Supplier & Customer portal prototypes (frontend-only demo)",
+  "packageManager": "pnpm@11.9.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter supplier --filter customer dev",
+    "dev:supplier": "pnpm --filter supplier dev",
+    "dev:customer": "pnpm --filter customer dev",
+    "build": "pnpm --filter supplier --filter customer build",
+    "start": "pnpm --parallel --filter supplier --filter customer start",
+    "start:supplier": "pnpm --filter supplier start",
+    "start:customer": "pnpm --filter customer start",
+    "lint": "pnpm --parallel --filter supplier --filter customer lint",
+    "typecheck": "pnpm --recursive typecheck",
+    "clean": "pnpm --recursive clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "prettier": "^3.4.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,29 @@
+/* Customer Portal — distinct deep-teal primary to differentiate from the
+   Supplier Portal while sharing the same neutral design system. */
+@import "@pbss/ui/globals.css";
+
+:root {
+  --primary: oklch(0.52 0.1 215);
+  --primary-foreground: oklch(0.985 0.002 220);
+  --accent: oklch(0.95 0.025 215);
+  --accent-foreground: oklch(0.34 0.06 215);
+  --ring: oklch(0.52 0.1 215);
+  --chart-1: oklch(0.52 0.1 215);
+  --sidebar-primary: oklch(0.52 0.1 215);
+  --sidebar-accent: oklch(0.95 0.025 215);
+  --sidebar-accent-foreground: oklch(0.34 0.06 215);
+  --sidebar-ring: oklch(0.52 0.1 215);
+}
+
+.dark {
+  --primary: oklch(0.7 0.1 210);
+  --primary-foreground: oklch(0.18 0.03 215);
+  --accent: oklch(0.32 0.05 215);
+  --accent-foreground: oklch(0.92 0.03 210);
+  --ring: oklch(0.7 0.1 210);
+  --chart-1: oklch(0.7 0.1 210);
+  --sidebar-primary: oklch(0.7 0.1 210);
+  --sidebar-accent: oklch(0.32 0.05 215);
+  --sidebar-accent-foreground: oklch(0.92 0.03 210);
+  --sidebar-ring: oklch(0.7 0.1 210);
+}

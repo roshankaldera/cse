@@ -1,0 +1,56 @@
+# PBSS portals — Supplier (172.16.200.115:3030) + Customer (172.16.200.116:3031)
+# Build:  docker compose build
+# Run:    docker compose up -d
+# Logs:   docker compose logs -f
+
+services:
+  supplier:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: supplier
+    image: pbss-supplier:latest
+    container_name: pbss-supplier
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3030"
+    ports:
+      - "3030:3030"
+    networks:
+      devops_network:
+        ipv4_address: 172.16.200.115
+    restart: unless-stopped
+
+  customer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: customer
+    image: pbss-customer:latest
+    container_name: pbss-customer
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3031"
+    ports:
+      - "3031:3031"
+    networks:
+      devops_network:
+        ipv4_address: 172.16.200.116
+    restart: unless-stopped
+
+networks:
+  # Defined here with a fixed subnet so the static IPs above are valid.
+  # If devops_network already exists on the host, replace this whole block with:
+  #   devops_network:
+  #     external: true
+  devops_network:
+    name: devops_network
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.16.200.0/24
+          gateway: 172.16.200.1

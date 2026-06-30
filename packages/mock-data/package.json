@@ -1,0 +1,10 @@
+{
+  "name": "@pbss/mock-data",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./supplier": "./src/supplier/index.ts", "./customer": "./src/customer/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "dependencies": { "@pbss/types": "workspace:*" },
+  "devDependencies": { "@pbss/config": "workspace:*", "typescript": "^5.7.2" }
+}

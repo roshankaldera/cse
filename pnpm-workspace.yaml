@@ -1,0 +1,20 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Don't run pnpm's pre-run deps-status check before `pnpm run`/`--filter` scripts.
+# On this sandbox that check shells out to `pnpm install`, which exits non-zero
+# because sharp's optional native build is intentionally skipped — breaking
+# `pnpm dev`. Disabling the check makes the dev scripts run directly.
+verifyDepsBeforeRun: false
+
+# sharp is an optional image-optimization dep of Next; its native build is not
+# needed for this prototype, so its skipped build script is acknowledged here.
+ignoredBuiltDependencies:
+  - sharp
+
+# Local tarballs for Next's large binaries — pre-fetched with curl resume because
+# this sandbox's network cannot sustain the registry download in one transfer.
+overrides:
+  next: "file:./vendor/next-15.5.19.tgz"
+  "@next/swc-linux-x64-gnu": "file:./vendor/swc-linux-x64-gnu-15.5.19.tgz"
